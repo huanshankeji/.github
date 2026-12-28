@@ -1,0 +1,73 @@
+name: Build and deploy GitHub Pages with Gradle
+
+on:
+  workflow_call:
+    inputs:
+      jdk-versions:
+        description: "Comma-separated JDK versions and distributions passed to setup-javas"
+        required: true
+        type: string
+      runs-on:
+        description: "Runner label for the build job"
+        required: true
+        type: string
+      gradle-task:
+        description: "Gradle task that builds the Pages site"
+        required: true
+        type: string
+      artifact-path:
+        description: "Directory containing the finished site"
+        required: true
+        type: string
+      deploy:
+        description: "Publish the built site to GitHub Pages"
+        type: boolean
+        default: false
+
+# A manual build on another ref must not replace a pending release.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/configure-pages@v6
+
+      - name: Set up JDKs and Gradle
+        uses: huanshankeji/.github/actions/setup-javas-and-gradle@v0.5.2
+        with:
+          jdk-versions: ${{ inputs.jdk-versions }}
+          cache-encryption-key: ""
+
+      - name: Build the site with Gradle Wrapper
+        env:
+          GRADLE_TASK: ${{ inputs.gradle-task }}
+        run: ./gradlew "$GRADLE_TASK"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ inputs.artifact-path }}
+
+  deploy:
+    needs: build
+    if: inputs.deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
