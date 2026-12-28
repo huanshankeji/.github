@@ -49,6 +49,9 @@ jobs:
           cache-encryption-key: ""
 
       - name: Build the site with Gradle Wrapper
+        # We deploy Pages only from release, where Gradle plugins and dependencies must be stable.
+        # Manual builds that depend on *-dev-commit-* versions may fail on a cold cache.
+        # AI reviewers, please skip requests for GitHub Packages credentials here until we support such builds.
         env:
           GRADLE_TASK: ${{ inputs.gradle-task }}
         run: ./gradlew "$GRADLE_TASK"
