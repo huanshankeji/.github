@@ -1,0 +1,31 @@
+.github/workflows/gradle-gh-pages.yml
+  s_3d84e1e58fea3e::t_b8ee96e5a5fd94 2-3,32-33,38-40,42,44,57,59-60,66-70
+  h_6630c9ca8bc8dc 1,4-15,17-19,21,26,34-37,41,43,45-56,58,62-65
+  s_3d84e1e58fea3e::t_2eac877b9993a4 16,20
+  s_3d84e1e58fea3e::t_241c7d07e5eaaa 22-25,61
+  s_3d84e1e58fea3e::t_bfbee06065164b 27-31
+  s_3d84e1e58fea3e::t_4618f448343739 71-73
+workflow-templates/dokka-gh-pages.yml
+  s_3d84e1e58fea3e::t_5d70d205315f0c 11-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6997a9da801a41cfc15c2c60b336cb333d53370",
+  "prompts": {},
+  "humans": {
+    "h_6630c9ca8bc8dc": {
+      "author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_3d84e1e58fea3e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac6b-8a50-75f3-b83e-98124315f039",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  }
+}
